@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Hardware Atelier | Profile</title>
+</head>
+<body>
+    <nav class="nav-container">
+        <div class="logo">HARDWARE<span>ATELIER</span></div>
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="build.html">Сборка</a>
+            <a href="compare.html">Сравнение</a>
+            <a href="ai-help.html">Помощь ИИ</a>
+            <a href="profile.html" class="active">Мой профиль</a>
+            <a href="slot.html" target="_blank" style="color:var(--gold)">The Vault</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 350px 1fr; gap: 40px; align-items: start; margin-top: 50px;">
+            
+            <div class="glass-panel" style="text-align: center; border-top: 3px solid var(--gold);">
+                <div style="width: 120px; height: 120px; background: #1a1c1e; border: 1px solid var(--gold); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--gold); font-family: 'Playfair Display'; box-shadow: 0 0 20px rgba(197, 164, 126, 0.1);">
+                    <span id="user-initial">A</span>
+                </div>
+                
+                <h2 id="user-name-display" style="font-family: 'Playfair Display'; margin-bottom: 5px;">Resident</h2>
+                <p style="color: var(--gold); font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px;">Verified Member</p>
+                
+                <div style="text-align: left; font-size: 0.8rem; border-top: 1px solid var(--border); padding-top: 20px;">
+                    <p style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="opacity: 0.5;">ID Системы:</span>
+                        <span style="color: var(--gold);">#AT-2026</span>
+                    </p>
+                    <p style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="opacity: 0.5;">Доступ:</span>
+                        <span>Level 1 (Basic)</span>
+                    </p>
+                    <p style="display: flex; justify-content: space-between;">
+                        <span style="opacity: 0.5;">Дата входа:</span>
+                        <span id="entry-date">23.03.2026</span>
+                    </p>
+                </div>
+
+                <button class="btn-gold" onclick="logout()" style="width: 100%; margin-top: 30px; font-size: 0.7rem; padding: 12px;">Выйти из аккаунта</button>
+            </div>
+
+            <div>
+                <h3 style="font-family: 'Playfair Display'; font-size: 1.8rem; margin-bottom: 30px;">Ваше Хранилище</h3>
+                
+                <div class="glass-panel" style="display: flex; align-items: center; justify-content: center; height: 200px; border-style: dashed; opacity: 0.4;">
+                    <div style="text-align: center;">
+                        <p style="margin: 0; font-size: 0.9rem;">У вас пока нет сохраненных конфигураций.</p>
+                        <a href="build.html" style="color: var(--gold); text-decoration: none; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px;">Создать первую сборку</a>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <h4 style="font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold);">Последняя активность</h4>
+                    <div style="margin-top: 15px;">
+                        <p style="font-size: 0.85rem; padding: 10px 0; border-bottom: 1px solid var(--border);">● Авторизация в системе Hardware Atelier успешно выполнена.</p>
+                        <p style="font-size: 0.85rem; padding: 10px 0; border-bottom: 1px solid var(--border);">● Доступ к модулю "The Vault" предоставлен.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Получаем имя из localStorage
+            const name = localStorage.getItem('userName') || 'Resident';
+            
+            // Отображаем имя
+            document.getElementById('user-name-display').innerText = name;
+            
+            // Ставим первую букву имени в аватар
+            document.getElementById('user-initial').innerText = name.charAt(0).toUpperCase();
+            
+            // Ставим текущую дату
+            const now = new Date();
+            document.getElementById('entry-date').innerText = now.toLocaleDateString();
+        });
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

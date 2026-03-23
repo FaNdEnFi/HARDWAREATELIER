@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Market Analytics | Hardware Atelier</title>
+</head>
+<body>
+    <nav class="nav-container">
+        <div class="logo">HARDWARE<span>ATELIER</span></div>
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="build.html">Сборка</a>
+            <a href="stats.html" class="active">Аналитика</a>
+            <a href="profile.html">Профиль</a>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 50px;">
+        <h1 style="font-family: 'Playfair Display';">Price Dynamics</h1>
+        <p style="opacity: 0.5; margin-bottom: 30px;">Мониторинг рыночной стоимости в реальном времени</p>
+
+        <div style="display: grid; grid-template-columns: 300px 1fr; gap: 30px;">
+            <div class="glass-panel">
+                <label style="font-size: 0.7rem; color: var(--gold); letter-spacing: 2px;">ВЫБЕРИТЕ КАТЕГОРИЮ</label>
+                <select id="cat-select" onchange="loadCategoryItems(this.value)" style="width: 100%; margin-bottom: 20px;">
+                    <option value="cpu">Процессоры</option>
+                    <option value="gpu">Видеокарты</option>
+                    <option value="cooling">Охлаждение</option>
+                </select>
+
+                <label style="font-size: 0.7rem; color: var(--gold); letter-spacing: 2px;">МОДЕЛЬ</label>
+                <div id="items-list" style="max-height: 400px; overflow-y: auto;">
+                    </div>
+            </div>
+
+            <div class="glass-panel" style="min-height: 500px;">
+                <div id="chart-header">
+                    <h3 id="selected-item-name" style="font-family: 'Playfair Display'; margin: 0;">Выберите модель</h3>
+                    <p id="current-price-tag" style="color: var(--gold); font-size: 1.5rem; margin: 10px 0 30px;">-- ₽</p>
+                </div>
+                <canvas id="priceChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        let myChart;
+
+        // Инициализация графика
+        function initChart(label, dataPoints) {
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            if (myChart) myChart.destroy();
+
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Янв', 'Фев', 'Мар (1-я нед)', 'Мар (2-я нед)', 'Сегодня'],
+                    datasets: [{
+                        label: 'Цена (₽)',
+                        data: dataPoints,
+                        borderColor: '#c5a47e',
+                        backgroundColor: 'rgba(197, 164, 126, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { ticks: { color: '#666' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        x: { ticks: { color: '#666' }, grid: { display: false } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        async function loadCategoryItems(cat) {
+            const res = await fetch('/api/data');
+            const data = await res.json();
+            const list = document.getElementById('items-list');
+            list.innerHTML = '';
+
+            data[cat].forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'res-item';
+                div.style.padding = '10px';
+                div.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+                div.style.cursor = 'pointer';
+                div.innerText = item.name;
+                div.onclick = () => showStats(item.name, item.price);
+                list.appendChild(div);
+            });
+        }
+
+        function showStats(name, currentPrice) {
+            document.getElementById('selected-item-name').innerText = name;
+            document.getElementById('current-price-tag').innerText = currentPrice.toLocaleString() + " ₽";
+
+            // Генерируем фейковую историю цен на основе текущей
+            const history = [
+                currentPrice * 1.1, 
+                currentPrice * 1.05, 
+                currentPrice * 0.98, 
+                currentPrice * 1.02, 
+                currentPrice
+            ];
+            initChart(name, history);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => loadCategoryItems('cpu'));
+    </script>
+</body>
+</html>

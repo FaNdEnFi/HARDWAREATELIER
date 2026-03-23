@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Hardware Atelier | Регистрация</title>
+</head>
+<body style="padding-top: 0; display: flex; align-items: center; justify-content: center; height: 100vh; background: #0b0d0e;">
+    
+    <div class="auth-card">
+        <div class="logo">HARDWARE<span>ATELIER</span></div>
+        <h2 style="font-family: 'Playfair Display'; margin-top: 20px;">Membership</h2>
+        <p style="color: var(--gold); font-size: 0.6rem; letter-spacing: 2px; margin-bottom: 30px;">CREATE YOUR ACCOUNT</p>
+        
+        <input type="text" id="reg-username" placeholder="Придумайте логин" autocomplete="off">
+        <input type="password" id="reg-password" placeholder="Придумайте пароль">
+        
+        <button class="btn-gold" id="submit-reg" style="width: 100%; margin-top: 20px;">Создать аккаунт</button>
+        
+        <p style="margin-top: 20px; font-size: 0.8rem;">
+            Уже есть доступ? <a href="index.html" style="color: var(--gold); text-decoration: none;">Вернуться ко входу</a>
+        </p>
+        <p id="reg-error" style="color: #ff4d4d; font-size: 0.7rem; margin-top: 15px; display: none;"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('submit-reg');
+            
+            btn.addEventListener('click', async () => {
+                console.log("Кнопка нажата. Начинаю процесс...");
+
+                const username = document.getElementById('reg-username').value;
+                const password = document.getElementById('reg-password').value;
+                const errorEl = document.getElementById('reg-error');
+
+                // Скрываем прошлую ошибку
+                errorEl.style.display = 'none';
+
+                if (!username || !password) {
+                    errorEl.innerText = "Пожалуйста, заполните все поля";
+                    errorEl.style.display = "block";
+                    return;
+                }
+
+                try {
+                    console.log("Отправка данных на сервер...");
+                    const response = await fetch('/api/auth', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            username: username, 
+                            password: password, 
+                            isNew: true 
+                        })
+                    });
+
+                    const data = await response.json();
+                    console.log("Ответ сервера:", data);
+
+                    if (data.success) {
+                        alert("Аккаунт успешно создан! Теперь войдите в систему.");
+                        window.location.href = 'index.html';
+                    } else {
+                        errorEl.innerText = data.message || "Ошибка регистрации";
+                        errorEl.style.display = "block";
+                    }
+                } catch (err) {
+                    console.error("Критическая ошибка:", err);
+                    errorEl.innerText = "Сервер не отвечает. Проверьте, запущен ли node server.js";
+                    errorEl.style.display = "block";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

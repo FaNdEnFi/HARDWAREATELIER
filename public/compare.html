@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Compare Specs | Hardware Atelier</title>
+</head>
+<body>
+    <nav class="nav-container">
+        <div class="logo">HARDWARE<span>ATELIER</span></div>
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="build.html">Сборка</a>
+            <a href="compare.html" class="active">Сравнение</a>
+            <a href="profile.html">Профиль</a>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 50px;">
+        <h1 style="font-family: 'Playfair Display'; margin-bottom: 30px;">Professional Comparison</h1>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border);">
+            
+            <div class="compare-col specs-labels">
+                <div class="compare-row header">Компонент</div>
+                <div class="compare-row">Модель</div>
+                <div class="compare-row">Цена</div>
+                <div class="compare-row">Техпроцесс</div>
+                <div class="compare-row">Частота (Boost)</div>
+                <div class="compare-row">Ядра / Потоки</div>
+                <div class="compare-row">TDP (Вт)</div>
+            </div>
+
+            <div class="compare-col item-a">
+                <div class="compare-row header">
+                    <select id="comp-cat-a" onchange="loadCompItems('a', this.value)">
+                        <option value="cpu">CPU</option>
+                        <option value="gpu">GPU</option>
+                    </select>
+                </div>
+                <div class="compare-row">
+                    <select id="comp-item-a" onchange="updateCompData('a')"><option>Выбрать...</option></select>
+                </div>
+                <div class="compare-row val" id="price-a">-- ₽</div>
+                <div class="compare-row val" id="tech-a">--</div>
+                <div class="compare-row val" id="freq-a">--</div>
+                <div class="compare-row val" id="cores-a">--</div>
+                <div class="compare-row val" id="tdp-a">--</div>
+            </div>
+
+            <div class="compare-col item-b">
+                <div class="compare-row header">
+                    <select id="comp-cat-b" onchange="loadCompItems('b', this.value)">
+                        <option value="cpu">CPU</option>
+                        <option value="gpu">GPU</option>
+                    </select>
+                </div>
+                <div class="compare-row">
+                    <select id="comp-item-b" onchange="updateCompData('b')"><option>Выбрать...</option></select>
+                </div>
+                <div class="compare-row val" id="price-b">-- ₽</div>
+                <div class="compare-row val" id="tech-b">--</div>
+                <div class="compare-row val" id="freq-b">--</div>
+                <div class="compare-row val" id="cores-b">--</div>
+                <div class="compare-row val" id="tdp-b">--</div>
+            </div>
+        </div>
+
+        <div class="glass-panel" style="margin-top: 40px; border-left: 4px solid var(--gold); background: rgba(197,164,126,0.05);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="font-family: 'Playfair Display'; margin: 0; letter-spacing: 1px;">Hardware Atelier AI Verdict</h3>
+                <span class="status-tag optimal" style="font-size: 0.6rem; padding: 4px 10px;">NEURAL ANALYTICS</span>
+            </div>
+            <p id="ai-verdict-text" style="font-size: 0.85rem; line-height: 1.6; color: rgba(255,255,255,0.7);">
+                Выберите два компонента одной категории для запуска сравнительного анализа нейросетью...
+            </p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <style>
+        .compare-col { background: var(--bg-dark); }
+        .compare-row { 
+            padding: 15px 20px; height: 50px; display: flex; align-items: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.02); font-size: 0.8rem;
+        }
+        .compare-row.header { background: rgba(255,255,255,0.02); height: 60px; }
+        .specs-labels .compare-row { color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-size: 0.6rem; }
+        .compare-row.val { color: #fff; font-weight: bold; justify-content: flex-end; }
+        
+        select { background: #111; color: #fff; border: 1px solid var(--border); padding: 5px; font-size: 0.7rem; width: 100%; }
+        select:focus { border-color: var(--gold); outline: none; }
+        .status-tag.optimal { background: #00ff88; color: #000; border-radius: 2px; font-weight: bold; }
+    </style>
+</body>
+</html>

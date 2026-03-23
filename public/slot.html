@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>The Vault | Hardware Atelier</title>
+    <style>
+        body { 
+            background: #050505; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            overflow: hidden;
+            margin: 0;
+        }
+
+        /* Корпус автомата */
+        .slot-machine {
+            position: relative;
+            background: linear-gradient(145deg, #1a1c1e, #0f1113);
+            border: 4px solid #c5a47e;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(197, 164, 126, 0.2);
+            display: flex;
+            align-items: center;
+        }
+
+        /* Барабаны */
+        .reels-container {
+            display: flex;
+            gap: 15px;
+            background: #000;
+            padding: 20px;
+            border: 2px solid #333;
+            border-radius: 5px;
+        }
+
+        .reel {
+            width: 120px;
+            height: 150px;
+            background: #111;
+            border: 1px solid #c5a47e;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reel-content {
+            position: absolute;
+            top: 0;
+            transition: transform 3s cubic-bezier(0.1, 0, 0.1, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .symbol {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display';
+            font-size: 1.2rem;
+            color: #fff;
+            text-align: center;
+            width: 120px;
+        }
+
+        /* Рычаг */
+        .lever-container {
+            margin-left: 40px;
+            height: 200px;
+            width: 20px;
+            background: #222;
+            position: relative;
+            border-radius: 10px;
+        }
+
+        .handle {
+            position: absolute;
+            top: 0;
+            left: -10px;
+            width: 40px;
+            height: 100px;
+            background: linear-gradient(to bottom, #c5a47e, #8a6d4a);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.5s;
+            transform-origin: bottom center;
+        }
+
+        .handle.pulled {
+            transform: rotateX(160deg);
+            top: 100px;
+        }
+
+        .handle::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ff0000, #800000);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255,0,0,0.5);
+        }
+
+        .win-message {
+            position: absolute;
+            bottom: -60px;
+            width: 100%;
+            text-align: center;
+            color: #c5a47e;
+            font-family: 'Playfair Display';
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: 1s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slot-machine">
+        <div class="reels-container">
+            <div class="reel" id="reel1"><div class="reel-content" id="c1"></div></div>
+            <div class="reel" id="reel2"><div class="reel-content" id="c2"></div></div>
+            <div class="reel" id="reel3"><div class="reel-content" id="c3"></div></div>
+        </div>
+
+        <div class="lever-container">
+            <div class="handle" id="lever" onclick="pullLever()"></div>
+        </div>
+
+        <div id="status" class="win-message">JACKPOT: NEW BUILD UNLOCKED</div>
+    </div>
+
+    <script>
+        const symbols = ['RTX 4090', 'i9-14900K', 'ROG Z790', '32GB RAM', '2TB SSD', 'LIAN LI'];
+        const reelElements = [document.getElementById('c1'), document.getElementById('c2'), document.getElementById('c3')];
+
+        // Заполняем барабаны символами в начале
+        function initReels() {
+            reelElements.forEach(reel => {
+                let html = '';
+                // Создаем длинную ленту для эффекта вращения
+                for(let i=0; i<30; i++) {
+                    const randomSym = symbols[Math.floor(Math.random() * symbols.length)];
+                    html += `<div class="symbol">${randomSym}</div>`;
+                }
+                reel.innerHTML = html;
+            });
+        }
+
+        let isSpinning = false;
+
+        function pullLever() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const lever = document.getElementById('lever');
+            const status = document.getElementById('status');
+            
+            // Анимация рычага
+            lever.classList.add('pulled');
+            status.style.opacity = 0;
+
+            setTimeout(() => {
+                lever.classList.remove('pulled');
+            }, 500);
+
+            // Анимация барабанов
+            reelElements.forEach((reel, index) => {
+                const randomOffset = Math.floor(Math.random() * 20 + 5) * 150;
+                reel.style.transform = `translateY(-${randomOffset}px)`;
+            });
+
+            // Результат через 3 секунды
+            setTimeout(() => {
+                isSpinning = false;
+                status.style.opacity = 1;
+                status.innerText = "ACCESS GRANTED: CUSTOM CONFIG READY";
+            }, 3500);
+        }
+
+        initReels();
+    </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Hardware Atelier | Сборка</title>
+</head>
+<body>
+    <nav class="nav-container">
+        <div class="logo">HARDWARE<span>ATELIER</span></div>
+        <div class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="build.html" class="active">Сборка</a>
+            <a href="compare.html">Сравнение</a>
+            <a href="ai-help.html">Помощь ИИ</a>
+            <a href="profile.html">Профиль</a>
+        </div>
+    </nav>
+
+ <div class="container" style="margin-top: 50px;">
+    <h1 style="font-family: 'Playfair Display';">Master Configurator</h1>
+    <p style="opacity: 0.5; margin-bottom: 30px;">Соберите систему вашей мечты. Все компоненты проходят проверку качества.</p>
+    
+   <div class="container" style="margin-top: 50px;">
+    <h1 style="font-family: 'Playfair Display';">Configuration Studio</h1>
+    <div class="glass-panel">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="input-group">
+                <label>ПРОЦЕССОР</label>
+                <input type="text" id="cpu-in" placeholder="Поиск..." oninput="search('cpu', this.value, 'res-cpu')">
+                <div id="res-cpu" class="search-results"></div>
+            </div>
+            <div class="input-group">
+                <label>ОХЛАЖДЕНИЕ</label>
+                <input type="text" id="cooling-in" placeholder="Поиск..." oninput="search('cooling', this.value, 'res-cooling')">
+                <div id="res-cooling" class="search-results"></div>
+            </div>
+            <div class="input-group">
+                <label>ВИДЕОКАРТА</label>
+                <input type="text" id="gpu-in" placeholder="Поиск..." oninput="search('gpu', this.value, 'res-gpu')">
+                <div id="res-gpu" class="search-results"></div>
+            </div>
+            <div class="input-group">
+                <label>МАТЕРИНСКАЯ ПЛАТА</label>
+                <input type="text" id="motherboard-in" placeholder="Поиск..." oninput="search('motherboard', this.value, 'res-motherboard')">
+                <div id="res-motherboard" class="search-results"></div>
+            </div>
+            <div class="input-group">
+                <label>ОПЕРАТИВНАЯ ПАМЯТЬ</label>
+                <input type="text" id="ram-in" placeholder="Поиск..." oninput="search('ram', this.value, 'res-ram')">
+                <div id="res-ram" class="search-results"></div>
+            </div>
+            <div class="input-group">
+                <label>БЛОК ПИТАНИЯ</label>
+                <input type="text" id="psu-in" placeholder="Поиск..." oninput="search('psu', this.value, 'res-psu')">
+                <div id="res-psu" class="search-results"></div>
+            </div>
+            <div class="input-group">
+                <label>КОРПУС</label>
+                <input type="text" id="case-in" placeholder="Поиск..." oninput="search('case', this.value, 'res-case')">
+                <div id="res-case" class="search-results"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px;">
+            <p style="font-size: 0.7rem; opacity: 0.5;">ИТОГОВАЯ СТОИМОСТЬ</p>
+            <h2 id="total-price" style="color: var(--gold); font-size: 2.5rem;">0 ₽</h2>
+        </div>
+        <div class="glass-panel" style="margin-top: 20px; border-top: 2px solid var(--gold);">
+    <h3 style="font-family: 'Playfair Display'; font-size: 1.2rem; margin-bottom: 20px;">Estimated Performance (1080p High)</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+        <div class="fps-card">
+            <span class="game-name">CS2</span>
+            <span class="fps-value" id="fps-cs">--</span>
+        </div>
+        <div class="fps-card">
+            <span class="game-name">Valorant</span>
+            <span class="fps-value" id="fps-val">--</span>
+        </div>
+        <div class="fps-card">
+            <span class="game-name">Fortnite</span>
+            <span class="fps-value" id="fps-fort">--</span>
+        </div>
+        <div class="fps-card">
+            <span class="game-name">PUBG</span>
+            <span class="fps-value" id="fps-pubg">--</span>
+        </div>
+        <div class="fps-card">
+            <span class="game-name">Cyberpunk 2077</span>
+            <span class="fps-value" id="fps-cp">--</span>
+        </div>
+        <div class="glass-panel" style="margin-top: 30px; border-left: 4px solid var(--gold);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3 style="font-family: 'Playfair Display'; margin: 0;">AI Diagnostic System</h3>
+        <span id="ai-status" class="status-tag">IDLE</span>
+    </div>
+    <p id="ai-advice-text" style="font-size: 0.85rem; line-height: 1.6; opacity: 0.8;">
+        Начните сборку, чтобы активировать нейронный анализ совместимости...
+    </p>
+    <button class="btn-gold" style="padding: 10px 20px; font-size: 0.6rem; margin-top: 15px;" onclick="askAI()">Запустить анализ</button>
+</div>
+
+<style>
+    .status-tag {
+        padding: 4px 12px;
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.1);
+    }
+    .status-tag.critical, .status-tag.danger { background: #ff4d4d; color: #fff; }
+    .status-tag.warning { background: #ffcc00; color: #000; }
+    .status-tag.optimal { background: #00ff88; color: #000; }
+</style>
+    </div>
+</div>
+
+<style>
+    .fps-card {
+        background: rgba(255,255,255,0.03);
+        padding: 15px;
+        text-align: center;
+        border: 1px solid var(--border);
+    }
+    .game-name { display: block; font-size: 0.6rem; letter-spacing: 2px; opacity: 0.6; margin-bottom: 5px; }
+    .fps-value { font-size: 1.5rem; color: var(--gold); font-weight: bold; }
+</style>
+    </div>
+</div>
+    <script src="app.js"></script>
+    <script>
+        function saveBuild() {
+            const cpu = document.getElementById('cpu-in').value;
+            const gpu = document.getElementById('gpu-in').value;
+            if(!cpu || !gpu) {
+                alert("Пожалуйста, выберите основные компоненты.");
+                return;
+            }
+            alert("Конфигурация " + cpu + " + " + gpu + " успешно сохранена в вашем профиле!");
+        }
+    </script>
+
+    <style>
+        /* Доп. стили для выпадающего списка */
+        .search-results div {
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+        .search-results div:hover {
+            background: rgba(197, 164, 126, 0.1);
+            color: var(--gold);
+        }
+    </style>
+</body>
+</html>

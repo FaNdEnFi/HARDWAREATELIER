@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Hardware Atelier</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="auth-overlay" class="auth-backdrop">
+    <div class="auth-card">
+        <div class="logo">HARDWARE<span>ATELIER</span></div>
+        <h2 style="font-family: 'Playfair Display'; margin-top: 20px;">Private Access</h2>
+        <p style="color: var(--gold); font-size: 0.6rem; letter-spacing: 2px; margin-bottom: 30px;">AUTHENTICATION</p>
+        
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        
+        <button class="btn-gold" style="width: 100%; margin-top: 10px;" onclick="auth(false)">Войти</button>
+        
+        <button class="btn-gold" style="width: 100%; margin-top: 10px; background: transparent; border: 1px solid var(--gold); color: var(--gold);" 
+                onclick="window.location.href='register.html'">Создать аккаунт</button>
+        
+        <p id="auth-error" style="color: #ff4d4d; font-size: 0.7rem; margin-top: 15px; display: none;"></p>
+    </div>
+</div>
+
+    <nav class="nav-container">
+        <div class="logo">HARDWARE<span>ATELIER</span></div>
+        <div class="nav-menu">
+            <a href="index.html" class="active">Главная</a>
+            <a href="build.html">Сборка</a>
+            <a href="compare.html">Сравнение</a>
+            <a href="ai-help.html">Помощь ИИ</a>
+            <a href="profile.html">Профиль</a>
+        </div>
+    </nav>
+
+    <header>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="hero-section dashboard-theme">
+    <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; height: 100%;">
+        
+        <div class="hero-content">
+            <p style="letter-spacing: 5px; color: var(--gold); font-size: 0.8rem; text-transform: uppercase;">Est. 2026</p>
+            <h1 style="font-family: 'Playfair Display'; font-size: 3.5rem; margin: 20px 0; line-height: 1.1;">Hardware <br>Atelier Analytics</h1>
+            <p style="color: rgba(255,255,255,0.7); max-width: 450px; margin-bottom: 40px; font-weight: 300; letter-spacing: 1px; font-size: 0.9rem;">
+                Профессиональный мониторинг цен на полупроводники за последние 10 лет. Выберите компонент из нашей базы для визуализации волатильности рынка.
+            </p>
+            <a href="build.html" class="btn-gold" style="text-decoration: none;">Перейти к сборке</a>
+        </div>
+
+        <div class="glass-panel" style="padding: 20px; height: 400px; display: flex; flex-direction: column;">
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <select id="main-cat-select" onchange="loadMainItems(this.value)" style="flex-grow: 1; padding: 10px; background: #111; color: #fff; border: 1px solid var(--border);">
+                    <option value="cpu">Процессоры</option>
+                    <option value="gpu">Видеокарты</option>
+                </select>
+                <select id="main-item-select" onchange="updateMainChart(this.value)" style="flex-grow: 2; padding: 10px; background: #111; color: #fff; border: 1px solid var(--border);">
+                    <option>Выберите модель</option>
+                </select>
+            </div>
+            <div style="flex-grow: 1; position: relative;">
+                <canvas id="mainPriceChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section.dashboard-theme {
+        height: 90vh;
+        background: radial-gradient(circle at 70% 30%, #1c2024 0%, #0a0c0e 100%);
+        margin-top: -100px;
+        padding-top: 100px;
+    }
+</style>
+    </header>
+
+    <script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Hardware Atelier | Главная</title>
+</head>
+<body>
+    <nav class="nav-container">
+        <div class="logo">HARDWARE<span>ATELIER</span></div>
+        <div class="nav-menu">
+            <a href="index.html" class="active">Главная</a>
+            <a href="build.html">Сборка</a>
+            <a href="compare.html">Сравнение</a>
+            <a href="ai-help.html">Помощь ИИ</a>
+            <a href="profile.html">Мой профиль</a>
+            <a href="slot.html" target="_blank" style="color:var(--gold)">The Vault</a>
+        </div>
+    </nav>
+
+    <header class="container" style="text-align: center; padding: 120px 0;">
+        <div class="reveal">
+            <p style="letter-spacing: 5px; color: var(--gold); font-size: 0.8rem; text-transform: uppercase;">Est. 2026</p>
+            <h1 style="font-family: 'Playfair Display'; font-size: 4.5rem; margin: 20px 0;">The Art of Engineering</h1>
+            <p style="color: rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto; line-height: 1.6;">
+                Добро пожаловать в цифровое ателье элитных компьютерных систем. Мы превращаем компоненты в шедевры производительности.
+            </p>
+            <div style="margin-top: 50px;">
+                <a href="build.html" class="btn-gold" style="text-decoration: none; display: inline-block;">Начать сборку</a>
+            </div>
+        </div>
+    </header>
+    <div class="hero-section">
+    <img src="https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?q=80&w=2070&auto=format&fit=crop" alt="Hardware Aesthetic" class="hero-image">
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content container">
+        <p style="letter-spacing: 5px; color: var(--gold); font-size: 0.8rem; text-transform: uppercase;">Est. 2026</p>
+        <h1 style="font-family: 'Playfair Display'; font-size: 5rem; margin: 20px 0; line-height: 1.1;">The Art of <br>Engineering</h1>
+        <p style="color: rgba(255,255,255,0.8); max-width: 500px; margin: 0 auto 40px; font-weight: 300; letter-spacing: 1px;">
+            Цифровое ателье, где технологии встречаются с эстетикой. Создайте свою идеальную систему.
+        </p>
+        <a href="build.html" class="btn-gold" style="text-decoration: none;">Начать конфигурацию</a>
+    </div>
+</div>
+
+    <section class="container">
+        <div class="glass-panel" style="text-align: center;">
+            <h2 style="font-family: 'Playfair Display';">Почему выбирают нас?</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; margin-top: 40px;">
+                <div>
+                    <h3 style="color: var(--gold);">01</h3>
+                    <p style="font-size: 0.9rem;">Интеллектуальный подбор компонентов с учетом архитектуры 2026 года.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--gold);">02</h3>
+                    <p style="font-size: 0.9rem;">Прямая связь с рынком для отслеживания лучших предложений.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--gold);">03</h3>
+                    <p style="font-size: 0.9rem;">Эксклюзивный доступ к системе случайной генерации "The Vault".</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
